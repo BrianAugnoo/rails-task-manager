@@ -1,0 +1,25 @@
+<div>
+  <div>
+  <h1><%= @task.title %> ID: <%= @task.id %></h1>
+  <%= link_to "Edit", "#{@task.id}/edit" %>
+  </div>
+  <div>
+    <%= @task.details %>
+  </div>
+  <div>
+  <input type="checkbox" id="checkbox" disabled="true">
+  <label for="checkbox"><%= @status %></label>
+  </div>
+  <%= link_to "go back", tasks_path("index") %>
+</div>
+
+<% content_for :script do %>
+  <script>
+    const checkbox = document.querySelector("#checkbox");
+    const check = document.querySelector("label").textContent;
+    if (check === "completed") {
+      checkbox.checked = true;
+    }
+    console.log("hello from java_script");
+  </script>
+<% end %>

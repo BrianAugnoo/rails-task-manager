@@ -1,0 +1,8 @@
+<div>
+  <ul>
+    <% @tasks.each do |task| %>
+    <li><%= link_to "#{task.title}", task_path(task.id) %><%= button_to "Delete",task, method: :delete, data: { turbo_confirm: "Are you sure?" }%></li>
+    <% end %>
+  </ul>
+  <%= link_to "Add New Task", task_path("new") %>
+</div>
